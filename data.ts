@@ -33,7 +33,7 @@ export const buildPages = (words: Word[]): Page[] => {
     const prev = cur[cur.length - 1];
     if (prev && w.start_ms - prev.end_ms >= 350) flush();
     cur.push(w);
-    const endsClause = /[,।]$/.test(w.word);
+    const endsClause = /[,।!،]$/.test(w.word);
     if (endsClause || cur.length >= 6) flush();
     void i;
   });

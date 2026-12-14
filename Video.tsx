@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence} from 'remotion';
 import audioFile from './dawateislami.m4a';
 import {C, FPS, TOTAL_FRAMES} from './theme';
+import {E, T} from './data';
 import {EndFade, Hud, SceneShell, SceneStartProvider, Subtitles} from './Overlay';
 import {
   SceneDisplease,
@@ -25,25 +26,25 @@ import {
 
 type SceneDef = {at: number; Comp: React.FC; push?: number};
 
-// Scene start times in seconds; each scene runs until the next one starts.
+// Scene start times follow the silence-aligned word timings (dawateislami.json).
 const SCENES: SceneDef[] = [
   {at: 0, Comp: SceneIntro},
-  {at: 12.0, Comp: SceneHost, push: 0.03},
-  {at: 26.0, Comp: SceneScholar},
-  {at: 32.0, Comp: SceneQuarrel, push: 0.06},
-  {at: 35.3, Comp: SceneNoSides},
-  {at: 41.4, Comp: SceneNoHarsh},
-  {at: 46.5, Comp: SceneHaram, push: 0.03},
-  {at: 54.4, Comp: SceneNotAllowed},
-  {at: 61.5, Comp: SceneDoors, push: 0.03},
-  {at: 68.5, Comp: SceneNoObedience},
-  {at: 72.8, Comp: SceneExample},
-  {at: 83.9, Comp: SceneDisplease},
-  {at: 93.3, Comp: SceneScale, push: 0.03},
-  {at: 101.6, Comp: SceneFatherRank, push: 0.06},
-  {at: 104.2, Comp: SceneDurood},
-  {at: 110.3, Comp: SceneOutro},
-  {at: 121.5, Comp: SceneEnd, push: 0.03},
+  {at: T(12) - 0.15, Comp: SceneHost, push: 0.03},
+  {at: T(45) - 0.15, Comp: SceneScholar},
+  {at: T(59) - 0.15, Comp: SceneQuarrel, push: 0.06},
+  {at: T(65) - 0.15, Comp: SceneNoSides},
+  {at: T(78) - 0.15, Comp: SceneNoHarsh},
+  {at: T(90) - 0.15, Comp: SceneHaram, push: 0.03},
+  {at: T(110) - 0.15, Comp: SceneNotAllowed},
+  {at: T(126) - 0.15, Comp: SceneDoors, push: 0.03},
+  {at: T(142) - 0.15, Comp: SceneNoObedience},
+  {at: T(150) - 0.15, Comp: SceneExample},
+  {at: T(179) - 0.15, Comp: SceneDisplease},
+  {at: T(199) - 0.15, Comp: SceneScale, push: 0.03},
+  {at: T(217) - 0.15, Comp: SceneFatherRank, push: 0.06},
+  {at: T(223) - 0.15, Comp: SceneDurood},
+  {at: T(234) - 0.15, Comp: SceneOutro},
+  {at: E(244) + 0.3, Comp: SceneEnd, push: 0.03},
 ];
 
 const OVERLAP = 5; // frames of crossfade on each side of a cut

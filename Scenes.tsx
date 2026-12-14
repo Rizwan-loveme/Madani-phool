@@ -1,7 +1,7 @@
 import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
 import {C, FONT_BODY, FONT_DISPLAY} from './theme';
-import {T} from './data';
+import {E, T} from './data';
 import {usePop, useRamp, useSpeaking, useT} from './Overlay';
 import {CharChild} from './CharChild';
 import {CharFather} from './CharFather';
@@ -77,7 +77,7 @@ const FloatingHearts: React.FC<{x: number; y: number; toX?: number; count?: numb
   );
 };
 
-/* ---------- 1. Intro song (0 - 12s) ---------- */
+/* ---------- 1. Intro song ---------- */
 
 export const SceneIntro: React.FC = () => {
   const frame = useCurrentFrame();
@@ -107,7 +107,7 @@ export const SceneIntro: React.FC = () => {
   );
 };
 
-/* ---------- 2. Host intro (12 - 26s) ---------- */
+/* ---------- 2. Host intro ---------- */
 
 export const SceneHost: React.FC = () => {
   const t = useT();
@@ -119,7 +119,7 @@ export const SceneHost: React.FC = () => {
   return (
     <g>
       <Studio />
-      <CharHost x={310} y={1580} scale={1.02} mood="happy" talk={speaking} wave={t < 13.9} />
+      <CharHost x={310} y={1580} scale={1.02} mood="happy" talk={speaking} wave={t < T(16) - 0.25} />
       <StudioDesk />
       {phase === 'fight' && (
         <ThoughtBubble x={790} y={780} w={470} h={380} appear={bubbleA}>
@@ -150,10 +150,10 @@ export const SceneHost: React.FC = () => {
   );
 };
 
-/* ---------- 3. Scholar's quote (26 - 32s) ---------- */
+/* ---------- 3. Scholar's quote ---------- */
 
 export const SceneScholar: React.FC = () => {
-  const card = usePop(26.1, 15);
+  const card = usePop(T(45), 15);
   const frame = useCurrentFrame();
   return (
     <g>
@@ -169,10 +169,10 @@ export const SceneScholar: React.FC = () => {
   );
 };
 
-/* ---------- 4. Parents quarrel (32 - 35.3s) ---------- */
+/* ---------- 4. Parents quarrel ---------- */
 
 export const SceneQuarrel: React.FC = () => {
-  const pop = usePop(32.15);
+  const pop = usePop(T(59));
   return (
     <g>
       <LivingRoom mood="storm" />
@@ -185,29 +185,29 @@ export const SceneQuarrel: React.FC = () => {
   );
 };
 
-/* ---------- 5. Do not side with mother, nor father (35.3 - 41.4s) ---------- */
+/* ---------- 5. Do not side with mother, nor father ---------- */
 
 export const SceneNoSides: React.FC = () => {
   const t = useT();
   const xMother = usePop(T(65) + 0.5);
   const xFather = usePop(T(72) + 0.6);
   const pullL = Math.sin(t * 6) * 4;
-  const toMother = t < 38.5;
+  const toMother = t < T(72) - 0.1;
   return (
     <g>
       <LivingRoom mood="calm" />
-      <CharMother x={190} y={1460} scale={0.92} mood="angry" talk={t < 38.3} armR={-84 + pullL} />
-      <CharFather x={890} y={1460} scale={0.88} mood="angry" talk={t >= 38.6} armL={84 - pullL} />
+      <CharMother x={190} y={1460} scale={0.92} mood="angry" talk={t < E(71) + 0.2} armR={-84 + pullL} />
+      <CharFather x={890} y={1460} scale={0.88} mood="angry" talk={t >= T(72)} armL={84 - pullL} />
       <CharChild x={540} y={1460} scale={1.0} mood="think" shake={9} lookX={toMother ? -1 : 1} />
-      {t >= 35.4 && t < 38.5 && <BigX x={330} y={560} size={110} appear={xMother} />}
-      {t >= 38.5 && <BigX x={780} y={560} size={110} appear={xFather} />}
-      {t >= 35.4 && t < 38.5 && <Pill x={540} y={330} text="মায়ের পক্ষ নয়" appear={xMother} bg={C.coral} border={C.white} />}
-      {t >= 38.5 && <Pill x={540} y={330} text="পিতার পক্ষ নয়" appear={xFather} bg={C.coral} border={C.white} />}
+      {t >= T(65) && t < T(72) - 0.1 && <BigX x={330} y={560} size={110} appear={xMother} />}
+      {t >= T(72) - 0.1 && <BigX x={780} y={560} size={110} appear={xFather} />}
+      {t >= T(65) && t < T(72) - 0.1 && <Pill x={540} y={330} text="মায়ের পক্ষ নয়" appear={xMother} bg={C.coral} border={C.white} />}
+      {t >= T(72) - 0.1 && <Pill x={540} y={330} text="পিতার পক্ষ নয়" appear={xFather} bg={C.coral} border={C.white} />}
     </g>
   );
 };
 
-/* ---------- 6. No harshness for love of mother (41.4 - 46.5s) ---------- */
+/* ---------- 6. No harshness for love of mother ---------- */
 
 export const SceneNoHarsh: React.FC = () => {
   const frame = useCurrentFrame();
@@ -231,7 +231,7 @@ export const SceneNoHarsh: React.FC = () => {
   );
 };
 
-/* ---------- 7. Three haram acts (46.5 - 54.4s) ---------- */
+/* ---------- 7. Three haram acts ---------- */
 
 const EyesAngry: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => {
   const frame = useCurrentFrame();
@@ -297,7 +297,7 @@ export const SceneHaram: React.FC = () => {
   );
 };
 
-/* ---------- 8. Siding against Allah's command not allowed (54.4 - 61.5s) ---------- */
+/* ---------- 8. Siding against Allah's command not allowed ---------- */
 
 export const SceneNotAllowed: React.FC = () => {
   const t = useT();
@@ -321,7 +321,7 @@ export const SceneNotAllowed: React.FC = () => {
   );
 };
 
-/* ---------- 9. Jannah & Jahannam (61.5 - 68.5s) ---------- */
+/* ---------- 9. Jannah & Jahannam ---------- */
 
 export const SceneDoors: React.FC = () => {
   const t = useT();
@@ -344,10 +344,10 @@ export const SceneDoors: React.FC = () => {
   );
 };
 
-/* ---------- 10. No obedience in disobedience of Allah (68.5 - 72.8s) ---------- */
+/* ---------- 10. No obedience in disobedience of Allah ---------- */
 
 export const SceneNoObedience: React.FC = () => {
-  const card = usePop(68.7, 15);
+  const card = usePop(T(142), 15);
   const x = usePop(T(146));
   return (
     <g>
@@ -361,20 +361,20 @@ export const SceneNoObedience: React.FC = () => {
   );
 };
 
-/* ---------- 11. Example: mother asks to hurt father (72.8 - 83.9s) ---------- */
+/* ---------- 11. Example: mother asks to hurt father ---------- */
 
 export const SceneExample: React.FC = () => {
   const t = useT();
-  const no = usePop(77.1);
+  const no = usePop(T(161) + 0.1);
   const askBubble = usePop(T(151));
-  const asking = t >= T(151) && t < 77;
+  const asking = t >= T(151) && t < T(161);
   const displeased = t >= T(175);
   return (
     <g>
       <LivingRoom mood="calm" />
       <CharMother x={240} y={1460} scale={0.96} flip mood={displeased ? 'angry' : 'calm'} talk={asking} pointing={asking || displeased} shake={displeased ? 3 : 0} sweat={displeased} />
-      <CharFather x={850} y={1460} scale={0.9} mood="sad" tears={t > 75} />
-      <CharChild x={540} y={1460} scale={1.0} mood={t < 77 ? 'think' : 'calm'} shake={t >= 77 && t < 82 ? 11 : 0} lookX={t < 77 ? -0.8 : 0} />
+      <CharFather x={850} y={1460} scale={0.9} mood="sad" tears={t > T(157)} />
+      <CharChild x={540} y={1460} scale={1.0} mood={t < T(161) ? 'think' : 'calm'} shake={t >= T(161) && t < T(175) ? 11 : 0} lookX={t < T(161) ? -0.8 : 0} />
       {asking && (
         <ThoughtBubble x={300} y={640} w={440} h={300} appear={askBubble}>
           <text x={0} y={30} textAnchor="middle" fontFamily={FONT_BODY} fontWeight={700} fontSize={50} fill={C.coral}>
@@ -382,24 +382,24 @@ export const SceneExample: React.FC = () => {
           </text>
         </ThoughtBubble>
       )}
-      {t >= 77 && t < 82 && <BigX x={540} y={560} size={110} appear={no} />}
-      {t >= 77 && t < 82 && <Pill x={540} y={780} text="রাজি নই" appear={no} />}
+      {t >= T(161) && t < T(175) && <BigX x={540} y={560} size={110} appear={no} />}
+      {t >= T(161) && t < T(175) && <Pill x={540} y={780} text="রাজি নই" appear={no} />}
       {displeased && <StormCloud x={240} y={420} s={0.8} />}
     </g>
   );
 };
 
-/* ---------- 12. Even if displeased, do not listen (83.9 - 93.3s) ---------- */
+/* ---------- 12. Even if displeased, do not listen ---------- */
 
 export const SceneDisplease: React.FC = () => {
   const t = useT();
-  const first = t < 89.5;
+  const first = t < T(192) - 0.15;
   const tick = usePop(first ? T(184) + 0.5 : T(192) + 0.6);
   return (
     <g>
       <LivingRoom mood="warm" />
-      <CharMother x={230} y={1460} scale={0.94} mood={first ? 'angry' : 'calm'} talk={first && t < 86} armL={first ? 60 : 4} armR={first ? -60 : -4} shake={first ? 3 : 0} sweat={first} />
-      <CharFather x={860} y={1460} scale={0.88} mood={first ? 'calm' : 'angry'} talk={!first && t < 93} armL={first ? 4 : 70} shake={first ? 0 : 3} sweat={!first} />
+      <CharMother x={230} y={1460} scale={0.94} mood={first ? 'angry' : 'calm'} talk={first && t < E(183)} armL={first ? 60 : 4} armR={first ? -60 : -4} shake={first ? 3 : 0} sweat={first} />
+      <CharFather x={860} y={1460} scale={0.88} mood={first ? 'calm' : 'angry'} talk={!first && t < E(198) + 0.3} armL={first ? 4 : 70} shake={first ? 0 : 3} sweat={!first} />
       <CharChild x={545} y={1460} scale={1.0} mood="calm" shake={0} armL={14} armR={-14} lookX={first ? -0.4 : 0.4} />
       <Tick x={545} y={560} size={90} appear={tick} />
       <Pill x={540} y={760} text={first ? 'মায়ের এ কথা শুনবে না' : 'পিতার এ কথা শুনবে না'} size={50} appear={tick} />
@@ -407,7 +407,7 @@ export const SceneDisplease: React.FC = () => {
   );
 };
 
-/* ---------- 13. Scholars: service -> mother, respect -> father (93.3 - 101.6s) ---------- */
+/* ---------- 13. Scholars: service -> mother, respect -> father ---------- */
 
 const rot = (px: number, py: number, deg: number) => {
   const r = (deg * Math.PI) / 180;
@@ -438,7 +438,7 @@ export const SceneScale: React.FC = () => {
   );
 };
 
-/* ---------- 14. Father is mother's ruler and master (101.6 - 104.2s) ---------- */
+/* ---------- 14. Father is mother's ruler and master ---------- */
 
 export const SceneFatherRank: React.FC = () => {
   const frame = useCurrentFrame();
@@ -457,11 +457,11 @@ export const SceneFatherRank: React.FC = () => {
   );
 };
 
-/* ---------- 15. Durood (104.2 - 110.3s) ---------- */
+/* ---------- 15. Durood ---------- */
 
 export const SceneDurood: React.FC = () => {
   const frame = useCurrentFrame();
-  const card = usePop(104.3, 15);
+  const card = usePop(T(223), 15);
   return (
     <g>
       <NightMosque />
@@ -469,7 +469,7 @@ export const SceneDurood: React.FC = () => {
       <g opacity={0.9}>
         <Crescent x={540} y={360} r={120} />
       </g>
-      <OrnateCard x={540} y={920} w={960} h={640} appear={card} title="দুরূদ শরীফ" lines={['সল্লু আলাল হাবীব', "সল্লাল্লাহু তা'আলা আলা মুহাম্মদ", "সল্লাল্লাহু তা'আলা আলাইহি ওয়াসাল্লাম"]} />
+      <OrnateCard x={540} y={920} w={960} h={640} appear={card} title="দুরূদ শরীফ" arabic lines={['صَلُّوْا عَلَى الْحَبِيْب!', 'صَلَّى اللهُ تَعَالٰى عَلٰى مُحَمَّد', 'صَلَّى اللهُ تَعَالٰى عَلَيْهِ وَسَلَّم']} />
       <Petals count={26} />
       {[160, 920].map((lx, i) => (
         <g key={lx} transform={`translate(${lx} ${1180 + Math.sin(frame / 20 + i) * 10})`}>
@@ -482,12 +482,12 @@ export const SceneDurood: React.FC = () => {
   );
 };
 
-/* ---------- 16. Outro song with family reunited (110.3 - 121.5s) ---------- */
+/* ---------- 16. Outro song with family reunited ---------- */
 
 export const SceneOutro: React.FC = () => {
   const frame = useCurrentFrame();
   const singing = useSpeaking();
-  const title = usePop(110.5);
+  const title = usePop(T(234));
   return (
     <g>
       <Garden dusk />
@@ -507,7 +507,7 @@ export const SceneOutro: React.FC = () => {
   );
 };
 
-/* ---------- 17. End card (121.5 - 135.9s) ---------- */
+/* ---------- 17. End card ---------- */
 
 export const SceneEnd: React.FC = () => {
   const frame = useCurrentFrame();

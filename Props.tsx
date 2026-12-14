@@ -1,6 +1,6 @@
 import React from 'react';
 import {useCurrentFrame, interpolate} from 'remotion';
-import {C, FONT_BODY, FONT_DISPLAY} from './theme';
+import {C, FONT_ARABIC, FONT_BODY, FONT_DISPLAY} from './theme';
 
 /* ---------- Shared atmosphere ---------- */
 
@@ -327,7 +327,8 @@ export const OrnateCard: React.FC<{
   title?: string;
   lines?: string[];
   appear?: number;
-}> = ({x, y, w, h, title, lines = [], appear = 1}) => (
+  arabic?: boolean;
+}> = ({x, y, w, h, title, lines = [], appear = 1, arabic = false}) => (
   <g transform={`translate(${x} ${y}) scale(${appear})`} opacity={appear}>
     <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={34} fill="#0A3A2C" stroke={C.gold} strokeWidth={8} />
     <rect x={-w / 2 + 18} y={-h / 2 + 18} width={w - 36} height={h - 36} rx={24} fill="none" stroke={C.gold} strokeWidth={3} strokeDasharray="4 10" />
@@ -348,11 +349,12 @@ export const OrnateCard: React.FC<{
       <text
         key={i}
         x={0}
-        y={-h / 2 + 190 + i * 76}
+        y={-h / 2 + (arabic ? 230 + i * 140 : 190 + i * 76)}
         textAnchor="middle"
-        fontFamily={FONT_BODY}
-        fontWeight={600}
-        fontSize={48}
+        fontFamily={arabic ? FONT_ARABIC : FONT_BODY}
+        fontWeight={arabic ? 700 : 600}
+        fontSize={arabic ? 72 : 48}
+        direction={arabic ? 'rtl' : 'ltr'}
         fill={C.ivory}
       >
         {l}

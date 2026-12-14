@@ -1,9 +1,13 @@
 import {loadFont as loadHind} from '@remotion/google-fonts/HindSiliguri';
+import {loadFont as loadAmiri} from '@remotion/google-fonts/Amiri';
 import {loadFont as loadTiro} from '@remotion/google-fonts/TiroBangla';
 
 const hind = loadHind('normal', {weights: ['400', '600', '700'], subsets: ['bengali', 'latin']});
 const tiro = loadTiro('normal', {weights: ['400'], subsets: ['bengali', 'latin']});
 
+const amiri = loadAmiri('normal', {weights: ['400', '700'], subsets: ['arabic']});
+
+export const FONT_ARABIC = `${amiri.fontFamily}, 'Noto Naskh Arabic', serif`;
 export const FONT_BODY = `${hind.fontFamily}, 'Noto Sans Bengali', sans-serif`;
 export const FONT_DISPLAY = `${tiro.fontFamily}, 'Noto Serif Bengali', serif`;
 

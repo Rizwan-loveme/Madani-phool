@@ -1,6 +1,6 @@
 import React, {createContext, useContext} from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {C, FONT_BODY, FONT_DISPLAY, FPS, TOTAL_FRAMES} from './theme';
+import {C, FONT_ARABIC, FONT_BODY, FONT_DISPLAY, FPS, TOTAL_FRAMES} from './theme';
 import {PAGES} from './data';
 import {MadaniFlower} from './Props';
 
@@ -83,6 +83,7 @@ export const Subtitles: React.FC = () => {
   const age = t - (page.start - 0.12);
   const enter = interpolate(age, [0, 0.18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const isSong = page.words.every((w) => w.type === 'music_vocal');
+  const isArabic = page.words.every((w) => /[\u0600-\u06FF]/.test(w.word));
 
   return (
     <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 150}}>
@@ -102,7 +103,7 @@ export const Subtitles: React.FC = () => {
           gap: '4px 18px',
           transform: `translateY(${(1 - enter) * 40}px) scale(${0.96 + enter * 0.04})`,
           opacity: enter,
-          direction: 'ltr',
+          direction: isArabic ? 'rtl' : 'ltr',
         }}
       >
         {page.words.map((w) => {
@@ -112,7 +113,7 @@ export const Subtitles: React.FC = () => {
             <span
               key={w.index}
               style={{
-                fontFamily: FONT_BODY,
+                fontFamily: isArabic ? FONT_ARABIC : FONT_BODY,
                 fontWeight: state === 'now' ? 700 : 600,
                 fontSize: 70,
                 lineHeight: 1.45,
