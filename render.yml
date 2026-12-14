@@ -1,0 +1,66 @@
+name: Render মাদানী ফুল ২ডি
+
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: 'Output quality (9:16 vertical)'
+        required: true
+        default: 'hd'
+        type: choice
+        options:
+          - hd    # 1080x1920
+          - 4k    # 2160x3840
+          - both
+
+jobs:
+  render:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install system libraries for headless Chrome and ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2 \
+            libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 \
+            libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2 fonts-noto-core
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Download Chrome for Remotion
+        run: npx remotion browser ensure
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Render HD video + thumbnail (1080x1920)
+        if: ${{ inputs.quality == 'hd' || inputs.quality == 'both' }}
+        run: |
+          mkdir -p out
+          npx remotion render index.ts MadaniFul2D out/madani-ful-2d-hd.mp4 \
+            --codec=h264 --crf=18 --timeout=180000
+          npx remotion still index.ts Thumbnail out/madani-ful-2d-thumbnail-hd.png --timeout=180000
+
+      - name: Render 4K video + thumbnail (2160x3840)
+        if: ${{ inputs.quality == '4k' || inputs.quality == 'both' }}
+        run: |
+          mkdir -p out
+          npx remotion render index.ts MadaniFul2D out/madani-ful-2d-4k.mp4 \
+            --codec=h264 --crf=16 --scale=2 --timeout=300000
+          npx remotion still index.ts Thumbnail out/madani-ful-2d-thumbnail-4k.png --scale=2 --timeout=300000
+
+      - name: Upload video and thumbnail
+        uses: actions/upload-artifact@v4
+        with:
+          name: madani-ful-2d
+          path: out/*
+          if-no-files-found: error

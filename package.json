@@ -1,0 +1,25 @@
+{
+  "name": "madani-ful-2d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "মাদানী ফুল ২ডি - 9:16 2D animation (Remotion)",
+  "scripts": {
+    "dev": "remotion studio index.ts",
+    "render:hd": "remotion render index.ts MadaniFul2D madani-ful-2d-hd.mp4 --codec=h264 --crf=18",
+    "render:4k": "remotion render index.ts MadaniFul2D madani-ful-2d-4k.mp4 --codec=h264 --crf=16 --scale=2",
+    "thumb:hd": "remotion still index.ts Thumbnail madani-ful-2d-thumbnail-hd.png",
+    "thumb:4k": "remotion still index.ts Thumbnail madani-ful-2d-thumbnail-4k.png --scale=2",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "typescript": "5.8.3"
+  }
+}
